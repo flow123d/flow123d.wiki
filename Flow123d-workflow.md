@@ -1,10 +1,9 @@
-# Centralized workflow
-see : [ this part of gitbook]
-(http://git-scm.com/book/en/Distributed-Git-Contributing-to-a-Project#Private-Small-Team)
+# Git repositories 
+We use [GitHub workflow](http://scottchacon.com/2011/08/31/github-flow.html) where all developers push to common central [repository](https://github.com/flow123d/flow123d).  However, work on separate forks can be preferred for external collaborators or developers who has problem to stick to this rules.
 
 
 # Topic branches
-Use topic branches in format `<developer>/<topic>` where `<developer>` is main developer of the branch and <topic> is descriptive name for the new feature.
+Use a topic branch for every change that can not be done in one day or in one commit. Then name convention is `<developer>-<topic>` where `<developer>` is shortcut (initials) of the main developer of the branch and `<topic>` is **descriptive name** for the new feature. 
 
 
 * svn-export repository can be updated from original SVN repository with script ./svn-import import rebase
