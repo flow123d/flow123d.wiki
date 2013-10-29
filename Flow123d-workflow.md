@@ -35,7 +35,7 @@ Use a topic branch for every change that can not be done in one day or in one co
 
 **Working** Someone actively work on the issue. Should be set to confirm that the developer understand the issue and start work on it. Has sense only for more complex issues with label "week" or even "day".
 
-**Done** Not a label, just for completeness. Replaced by closing the issue.
+**Done** Used for closed issues that are approved by a reviewer.
 
 ### Complexity labels
 These labels should be stick only to specific issues (Todo or assigned) when complexity can be estimated.
