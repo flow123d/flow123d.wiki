@@ -17,7 +17,7 @@ Use a topic branch for every change that can not be done in one day or in one co
 
 ## Issue labels
 
-### Priority labels
+### Priority labels 
 **bug** Bug report provided by a user or from tests. Good bug report contains:
 
 * Contact to user or specification of failed test (link, ID).
