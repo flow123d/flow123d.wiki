@@ -7,4 +7,4 @@
 
 ***
 ### For developers
-[GIT howto and project workflow]
+[GIT howto and project workflow](https://github.com/flow123d/flow123d/wiki/Flow123d-workflow)
