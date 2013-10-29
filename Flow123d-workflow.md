@@ -15,7 +15,27 @@ Use a topic branch for every change that can not be done in one day or in one co
 
 # GitHub
 
-### Issue labels
+## Issue labels
+
+### Priority labels
+**bug** 
+**blocker**
+**prerequisty**
+
+### Process labels 
+**Idea** Issue with preliminary description. Has to be refined (as soon as possible).
+**Todo** Work specific enough to allow assigning.
+**Working** Someone actively work on the issue. Should be set to confirm that the developer understand the issue and start work on it. Has sense only for more complex issues with label "week" or even "day".
+**Done** Not a label, just for completeness. Replaced by closing the issue.
+
+### Complexity labels
+These labels should be stick only to specific issues (Todo or assigned) when complexity can be estimated.
+
+**hour** Simple change like: obvious bug fix, test modification, merge, or documentation enhancement. Up to 4 hours.
+
+**day** Simple new feature, new method, simple class with testing. Up to 3 days.
+
+**week** Whole new class or just part of it. Up to 2 weeks, but no more. Split larger issues.
 
 
 
