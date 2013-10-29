@@ -25,7 +25,8 @@ Repository [svn-export](https://github.com/flow123d/svn-export) contains file `s
 with bundle of bash functions that where used to create the repository from original SVN repo.
 Further it provides functions to update the repository from the SVN repo. We have `svn-export` repository as reomte in `flow123d` and thus we can perform merge of changes in SVN. 
 
-> git checkout master
-> git rebase svn-export/master
+    git checkout master
+    git rebase svn-export/master
 
-This way we just repeat all commits in `svn-export/master` on `master` and keep history linear.
+
+This way we just repeat all commits in `svn-export/master` on `master` and keep linear history.
