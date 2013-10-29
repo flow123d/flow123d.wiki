@@ -2,15 +2,30 @@
 We use [GitHub workflow](http://scottchacon.com/2011/08/31/github-flow.html) where all developers push to common central [repository](https://github.com/flow123d/flow123d).  However, work on separate forks can be preferred for external collaborators or developers who has problem to stick to this rules.
 
 
-# Topic branches
+### Topic branches
 Use a topic branch for every change that can not be done in one day or in one commit. Then name convention is `<developer>-<topic>` where `<developer>` is shortcut (initials) of the main developer of the branch and `<topic>` is **descriptive name** for the new feature. 
 
+### Commit messages
+* Avoid white-space changes. Use `git diff --check` to check it.
+* Keep one commit concentrated at one subject. Use staging to split your changes into several commits.
+* Use single line title of the commit. Starting with capital, ending with period, followed with empty line.
+* Describe motivation for changes.
+* Use English. 
+* Use imperative - command like description
 
-* svn-export repository can be updated from original SVN repository with script ./svn-import import rebase
-* flow123d repository has remote branches from svn-export, and copy of branches with active developement
-  e.g. for master
+# GitHub
 
-> git branches master
+### Issue labels
+
+
+
+***
+## Export from SVN repository
+Repository [svn-export](https://github.com/flow123d/svn-export) contains file `svn-import.sh`
+with bundle of bash functions that where used to create the repository from original SVN repo.
+Further it provides functions to update the repository from the SVN repo. We have `svn-export` repository as reomte in `flow123d` and thus we can perform merge of changes in SVN. 
+
+> git checkout master
 > git rebase svn-export/master
 
 This way we just repeat all commits in `svn-export/master` on `master` and keep history linear.
