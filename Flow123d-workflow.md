@@ -18,14 +18,23 @@ Use a topic branch for every change that can not be done in one day or in one co
 ## Issue labels
 
 ### Priority labels
-**bug** 
-**blocker**
-**prerequisty**
+**bug** Bug report provided by a user or from tests. Good bug report contains:
+
+* Contact to user or specification of failed test (link, ID).
+* Whole stdout, including information about program version and full error message.
+* Steps to reproduce the error.
+
+**blocker** Issue that is prerequisity for other issue that is assigned to someone.
+
+**prerequisty** Issue that is prerequisity but not blocker.
 
 ### Process labels 
 **Idea** Issue with preliminary description. Has to be refined (as soon as possible).
+
 **Todo** Work specific enough to allow assigning.
+
 **Working** Someone actively work on the issue. Should be set to confirm that the developer understand the issue and start work on it. Has sense only for more complex issues with label "week" or even "day".
+
 **Done** Not a label, just for completeness. Replaced by closing the issue.
 
 ### Complexity labels
