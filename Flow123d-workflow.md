@@ -3,7 +3,7 @@ We use [GitHub workflow](http://scottchacon.com/2011/08/31/github-flow.html) whe
 
 
 ### Topic branches
-Use a topic branch for every change that can not be done in one day or in one commit. Then name convention is `<developer>-<topic>` where `<developer>` is shortcut (initials) of the main developer of the branch and `<topic>` is **descriptive name** for the new feature. 
+Use a topic branch for every change that can not be done in one day or in one commit. Then name convention is `<developer>_<topic>` where `<developer>` is shortcut (initials) of the main developer of the branch and `<topic>` is **descriptive name** for the new feature, e.g. `JB_richards_equation`.
 
 ### Commit messages
 * Avoid white-space changes. Use `git diff --check` to check it.
