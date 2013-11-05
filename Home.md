@@ -9,4 +9,4 @@
 ### For developers
 [GIT howto and project workflow](https://github.com/flow123d/flow123d/wiki/Flow123d-workflow)
 
-[Jenkins](dev.nti.tul.cz:8080) - test builds dashboard
+[Jenkins](http://dev.nti.tul.cz:8080) - test builds dashboard
