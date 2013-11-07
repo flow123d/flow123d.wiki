@@ -4,7 +4,17 @@ We use [GitHub workflow](http://scottchacon.com/2011/08/31/github-flow.html) whe
 ### Topic branches
 Use a topic branch for every change that can not be done in one day or in one commit. Then name convention is `<developer>_<topic>` where `<developer>` is shortcut (initials) of the main developer of the branch and `<topic>` is **descriptive name** for the new feature, e.g. `JB_richards_equation`.
 
-**Never do changes in formatting with changes in code in topic branch.** This makes code reviewing very difficult. Do format changes directly in master within commit not containing anything else.
+**Never do formatting changes in topic branch.** This makes code reviewing very difficult. Do format changes directly in master within commit not containing anything else.
+
+### Workflow ##
+1. Read an issue you want to work on, assign it to yourself (if not done yet).
+   **Simple issue** - make resolving commit, close it
+   
+   **Complex issue** - make topic branch, e.g. `git checkout -b XY_new_feature`
+     mark issue with label **Working**. This approve that you
+     understand the issue and start work on it. 
+
+2. Make some work. Make commit (even if the code doesn't build).
 
 ### Commit messages
 * Avoid white-space changes. Use `git diff --check` to check it.
