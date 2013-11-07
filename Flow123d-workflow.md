@@ -1,15 +1,16 @@
 # Git repositories 
 We use [GitHub workflow](http://scottchacon.com/2011/08/31/github-flow.html) where all developers push to common central [repository](https://github.com/flow123d/flow123d).  However, work on separate forks can be preferred for external collaborators or developers who has problem to stick to this rules.
 
-
 ### Topic branches
 Use a topic branch for every change that can not be done in one day or in one commit. Then name convention is `<developer>_<topic>` where `<developer>` is shortcut (initials) of the main developer of the branch and `<topic>` is **descriptive name** for the new feature, e.g. `JB_richards_equation`.
+
+**Never do changes in formatting with changes in code in topic branch.** This makes code reviewing very difficult. Do format changes directly in master within commit not containing anything else.
 
 ### Commit messages
 * Avoid white-space changes. Use `git diff --check` to check it.
 * Keep one commit concentrated at one subject. Use staging to split your changes into several commits.
 * Use single line title of the commit. Starting with capital, ending with period, followed with empty line.
-* Describe motivation for changes.
+* Describe motivation for all changes.
 * Use English. 
 * Use imperative - command like description
 
