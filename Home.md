@@ -7,6 +7,8 @@
 
 ***
 ### For developers
+[Jenkins](http://dev.nti.tul.cz:8080) - test builds dashboard
+
 [GIT howto and project workflow](https://github.com/flow123d/flow123d/wiki/Flow123d-workflow)
 
-[Jenkins](http://dev.nti.tul.cz:8080) - test builds dashboard
+[GIT useful comands](https://github.com/flow123d/flow123d/wiki/git_useful)
