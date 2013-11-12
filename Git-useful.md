@@ -11,11 +11,11 @@
 
 1. delete commit, keep files
 
-`git reset --soft HEAD^`
+   `git reset --soft HEAD^`
 
-2. delete commit
+1. delete commit
 
-`git revert HEAD^`
+   `git revert HEAD^`
 
 ## Git GUI tools
 
