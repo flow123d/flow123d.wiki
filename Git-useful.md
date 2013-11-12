@@ -16,12 +16,20 @@
 
 2. delete commit 
 
+`git revert HEAD^`
+
 ## Git GUI tools
 
 ### history browsers
-**gitk** - default tool for browse the history (minimalistic but usefull)
+**gitk** - default history browser (minimalistic but usefull)
+
+**git gui** - default commit tool, not to bad
+
 **qgit** - better browse in the history, minor support for commits
+
 **giggle** - nice history and diffs for individual files (minimalistic)
+
 ** git-cola** - unpractical, both file browser and history browser accessible aoly in separate windows and in different styles
+
 **gitg** - nice history browser and commit tool, but buggy
-**git gui** - commit tool, not to bad
+
