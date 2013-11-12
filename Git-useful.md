@@ -7,14 +7,12 @@
 -u/--set-upstream ... associates branch with remote for push and pull
 
 
-
-
 **Issue:** Delete last commit.
 1. delete commit, keep files
 
 `git reset --soft HEAD^`
 
-2. delete commit 
+2. delete commit
 
 `git revert HEAD^`
 
@@ -29,7 +27,7 @@
 
 **giggle** - nice history and diffs for individual files (minimalistic)
 
-** git-cola** - unpractical, both file browser and history browser accessible aoly in separate windows and in different styles
+**git-cola** - unpractical, both file browser and history browser accessible aoly in separate windows and in different styles
 
 **gitg** - nice history browser and commit tool, but buggy
 
