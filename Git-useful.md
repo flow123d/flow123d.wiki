@@ -8,6 +8,7 @@
 
 
 **Issue:** Delete last commit.
+
 1. delete commit, keep files
 
 `git reset --soft HEAD^`
