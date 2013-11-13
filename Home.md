@@ -16,4 +16,4 @@
 
 [GIT howto and project workflow](https://github.com/flow123d/flow123d/wiki/Flow123d-workflow)
 
-[GIT useful comands](https://github.com/flow123d/flow123d/wiki/git_useful)
+[GIT useful comands](https://github.com/flow123d/flow123d/wiki/git-useful)
