@@ -9,7 +9,7 @@
 ### For developers
 [Jenkins](http://dev.nti.tul.cz:8080) - test builds dashboard
 
-[Source documentation](http://dev.nti.tul.cz:8080/job/doxygen%20doc/doxygen/) - doxygen generated
+[Source documentation](http://dev.nti.tul.cz:8080/job/make_doc/doxygen/) - doxygen generated
 
 [Reference manual](http://dev.nti.tul.cz:8080/job/make_doc/doclinks/1/)
 
