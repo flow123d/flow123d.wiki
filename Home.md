@@ -2,16 +2,16 @@
 
 [Download](https://dev.nti.tul.cz/trac/flow123d/wiki/Download)
 
-[Documentation](https://dev.nti.tul.cz/trac/flow123d/wiki/UserDoc)
+[Documentation](http://dev.nti.tul.cz/trac/flow123d/wiki/UserDoc)
 
 
 ***
 ### For developers
-[Jenkins](http://dev.nti.tul.cz:8080) - test builds dashboard
+[Jenkins](http://ci2.nti.tul.cz/) - test builds dashboard
 
-[Source documentation](http://dev.nti.tul.cz:8080/job/make_doc/doxygen/) - doxygen generated
+[Source documentation](http://ci2.nti.tul.cz/job/make_doc/doxygen/) - doxygen generated
 
-[Reference manual](http://dev.nti.tul.cz:8080/job/make_doc/doclinks/1/)
+[Reference manual](http://ci2.nti.tul.cz/job/make_doc/doclinks/1/)
 
 
 [GIT howto and project workflow](https://github.com/flow123d/flow123d/wiki/Flow123d-workflow)
