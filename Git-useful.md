@@ -17,10 +17,16 @@
 
    `git revert HEAD^`
 
+**Issue:** Moved files without 'git mv' but 'git status' shows deleted and new file.
+'git status' does not compare files exactly like when commiting
+try 
+    `git commit --dry-run -a`
+to see what will be done in real commit
+
 ## Git GUI tools
 
 ### history browsers
-**gitk** - default history browser (minimalistic but usefull)
+**gitk** - default history browser (minimalistic but useful)
 
 **git gui** - default commit tool, not to bad
 
