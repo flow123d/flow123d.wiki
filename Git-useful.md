@@ -17,7 +17,7 @@
 
    `git revert HEAD^`
 
-**Issue:** Moved files without 'git mv' but 'git status' shows deleted and new file.
+**Issue:** Moved files without `git mv` but 'git status' shows deleted and new file.
 
 'git status' does not compare files exactly like when commiting
 try 
