@@ -21,7 +21,7 @@
 
 `git status` does not compare files exactly like when commiting.
 
-Try `git commit --dry-run -a` to see what will be done in real commit
+Try `git commit --dry-run -a` to see what will be done in real commit.
 
 ## Git GUI tools
 
