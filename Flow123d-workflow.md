@@ -34,12 +34,12 @@ Use a topic branch for every change that can not be done in one day or in one co
 # GitHub
 
 ## Tricks
-# wider windows, 4 space tabs
+### wider windows, 4 space tabs
 Standard windows has width just 110 characters which may not by enough
 for code reviews. Moreover it use 8 characters for a tab which makes it
 even worse. You can consider following setting for Firefox:
 	* install plugin Stylish
-	* use this simple CSS file
+	* use [this simple] CSS file
 
   install 
 
