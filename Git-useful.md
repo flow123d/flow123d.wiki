@@ -23,6 +23,21 @@
 
 Try `git commit --dry-run -a` to see what will be done in real commit.
 
+*Issue:** Split commit in history of topic branch XYZ.
+```
+git checkout XYZ
+git rebase -i master
+# editor opens
+# replace 'pick' with 'edit' for desired commit
+# let rebase go up to the selected commit, possibly resolving 
+# conflicts in previous commits
+git reset HEAD^
+# this reset to the commit just before that you want to edit
+# but keep changes in work tree
+# make other commits as you want
+git rebase --continue
+# let rebase finish
+```
 ## Git GUI tools
 
 ### history browsers
