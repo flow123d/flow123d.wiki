@@ -23,7 +23,7 @@
 
 Try `git commit --dry-run -a` to see what will be done in real commit.
 
-*Issue:** Split commit in history of topic branch XYZ.
+**Issue:** Split commit in history of topic branch XYZ.
 ```
 git checkout XYZ
 git rebase -i master
