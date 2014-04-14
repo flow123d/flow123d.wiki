@@ -13,8 +13,8 @@
 
 [Reference manual](http://ci2.nti.tul.cz/job/make_doc/doclinks/1/)
 
-[online Gihub Markdown editor](http://jbt.github.io/markdown-editor/#)
+[Online GitHub Markdown Editor](http://jbt.github.io/markdown-editor/#)
 
-[GIT howto and project workflow](https://github.com/flow123d/flow123d/wiki/Flow123d-workflow)
+[GIT Howto and project workflow](https://github.com/flow123d/flow123d/wiki/Flow123d-workflow)
 
 [GIT useful comands](https://github.com/flow123d/flow123d/wiki/git-useful)
