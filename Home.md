@@ -2,25 +2,19 @@
 ## version 1.8.0
 [Changes]
 
-[Reference manual](http://bacula.nti.tul.cz/~jan.brezina/flow123d_packages/1.8.0/flow123d_1.8.0_doc.pdf) 
-- user manual in PDF
+[Reference manual](http://bacula.nti.tul.cz/~jan.brezina/flow123d_packages/1.8.0/flow123d_1.8.0_doc.pdf)  - user manual in PDF
 
-[Linux 64-bit](http://bacula.nti.tul.cz/~jan.brezina/flow123d_packages/1.8.0/flow123d_1.8.0_linux_x86_64.tar.gz)
-- binary package for Linux platform
+[Linux 64-bit](http://bacula.nti.tul.cz/~jan.brezina/flow123d_packages/1.8.0/flow123d_1.8.0_linux_x86_64.tar.gz) - binary package for Linux platform
 
-[Windows 64-bit](http://bacula.nti.tul.cz/~jan.brezina/flow123d_packages/1.8.0/flow123d_1.8.0_windows_x86_64.zip)
-- binary package for Windows platform 
+[Windows 64-bit](http://bacula.nti.tul.cz/~jan.brezina/flow123d_packages/1.8.0/flow123d_1.8.0_windows_x86_64.zip) - binary package for Windows platform 
 
 
 ## version 1.7.0
-[Reference manual](http://bacula.nti.tul.cz/~jan.brezina/flow123d_packages/1.7.0/flow123d_1.7.0_doc.pdf) 
-- user manual in PDF
+[Reference manual](http://bacula.nti.tul.cz/~jan.brezina/flow123d_packages/1.7.0/flow123d_1.7.0_doc.pdf) - user manual in PDF
 
-[Linux 64-bit](http://bacula.nti.tul.cz/~jan.brezina/flow123d_packages/1.7.0/flow123d_1.7.0_linux_x86_64.tar.gz)
-- binary package for Linux platform
+[Linux 64-bit](http://bacula.nti.tul.cz/~jan.brezina/flow123d_packages/1.7.0/flow123d_1.7.0_linux_x86_64.tar.gz) - binary package for Linux platform
 
-[Windows 64-bit](http://bacula.nti.tul.cz/~jan.brezina/flow123d_packages/1.7.0/flow123d_1.7.0_windows_x86_64.zip)
-- binary package for Windows platform 
+[Windows 32-bit](http://bacula.nti.tul.cz/~jan.brezina/flow123d_packages/1.7.0/flow123d_1.7.0_windows_x86_32.zip) - binary package for Windows platform 
 
 
 ***
