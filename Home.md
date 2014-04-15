@@ -1,6 +1,6 @@
 # Versions
 ## version 1.8.0
-[Changes]
+[GIT useful comands](https://github.com/flow123d/flow123d/wiki/1.8.0-Changes)
 
 [Reference manual](http://bacula.nti.tul.cz/~jan.brezina/flow123d_packages/1.8.0/flow123d_1.8.0_doc.pdf)  - user manual in PDF
 
