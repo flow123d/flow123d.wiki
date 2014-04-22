@@ -39,6 +39,14 @@ int Line::line_length();
 * *Avoid #include* - Try to reduce inclusion to minimum. Forward declarations are preferred. Do not depend on 
 inclusions in other included headers.
 
+* *function parameters ordering* - first input parameters, then output parameters. Preferred is output by return value.
+
+* *use const* - Use `const` specifier to improve readability.
+
+* *Constatnts* - Use `enum` instead of `#define`.
+
+== Classes
+
 * *Use doxygen comments* - Document class and its members in the header file. Postpone implementation of inline methods longer then 2 lines. 
 
 * *class declaration ordering*
@@ -51,8 +59,8 @@ inclusions in other included headers.
 .. private methods
 .. data members
 
-* *function parameters ordering* - first input parameters, then output parameters. Preferred is output by return value.
+* *Simple constructors* - Avoid complex work in constructors, consider provide separate 
+`init()`  method instead.
 
-* *use const* - Use `const` specifier to improve readability.
+* *Use override* - Mark method by `override` specifier when overriding a virtual method. Improves readability. 
 
-* *Constatnts* - Use `enum` instead of `#define`.
