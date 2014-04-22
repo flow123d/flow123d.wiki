@@ -1,0 +1,21 @@
+== Naming rules
+
+* *General rule* - Descriptive names. Do not worry about long names. Avoid abbreviations unless they are widely known.
+
+[green]#Good#
+```
+int mpi_rank;
+```
+
+[red]#Bad#
+```
+int rank;
+```
+
+* *variables, functions* - lower case, under score to separate words
+
+* *class data members* - Distinguish by underscore at the end. This helps reader to locate the declaration with variable description. Exception are public data members, which should be avoided anyway.
+
+* *types, classes* - Use capitals at start of the word, no underscores.
+
+* *files* - Lower case, underscore to separate words. Declarations of a class FooType is in file `foo_type.hh`. Definitions goes to file `foo_type.cc`. Inlined methods or templates goes to `foo_type.impl.hh`.
