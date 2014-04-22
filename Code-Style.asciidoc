@@ -13,7 +13,6 @@ int Line::length();
 int rank;
 int Line::line_length();
 ```
-
 * *variables, functions* - lower case, under score to separate words
 
 * *class data members* - Distinguish by underscore at the end. This helps reader to locate the declaration with variable description. Exception are public data members, which should be avoided anyway.
@@ -21,3 +20,30 @@ int Line::line_length();
 * *types, classes* - Use capitals at start of the word, no underscores.
 
 * *files* - Lower case, underscore to separate words. Declarations of a class FooType is in file `foo_type.hh`. Definitions goes to file `foo_type.cc`. Inlined methods or templates goes to `foo_type.impl.hh`.
+
+== Headers
+
+* *#define guard* - Use always guards to prevent multiple inclusion, e.g.
+```
+#ifndef FOO_BAR_BAZ_H_
+#define FOO_BAR_BAZ_H_
+...
+#endif  // FOO_BAR_BAZ_H_
+```
+* *Avoid #include* - Try to reduce inclusion to minimum. Forward declarations are preferred. Do not depend on 
+inclusions in other included headers.
+
+* *Use doxygen comments* - Document class and its members in the header file. Postpone implementation of inline methods longer then 2 lines. 
+
+* *class declaration ordering*
+. public
+.. static methods
+.. constructors
+.. destructor
+.. other methods
+. protected
+.. private methods
+.. data members
+
+* *function parameters ordering* - first input parameters, then output parameters. Preferred is output by return value.
+
