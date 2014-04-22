@@ -13,6 +13,7 @@ int Line::length();
 int rank;
 int Line::line_length();
 ```
+
 * *variables, functions* - lower case, under score to separate words
 
 * *class data members* - Distinguish by underscore at the end. This helps reader to locate the declaration with variable description. Exception are public data members, which should be avoided anyway.
@@ -47,3 +48,6 @@ inclusions in other included headers.
 
 * *function parameters ordering* - first input parameters, then output parameters. Preferred is output by return value.
 
+* *use const* - Use `const` specifier to improve readability.
+
+* *Constatnts* - Use `enum` instead of `#define`.
