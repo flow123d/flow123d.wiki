@@ -22,6 +22,11 @@ int Line::line_length();
 
 * *files* - Lower case, underscore to separate words. Declarations of a class FooType is in file `foo_type.hh`. Definitions goes to file `foo_type.cc`. Inlined methods or templates goes to `foo_type.impl.hh`.
 
+
+== Formating
+
+* *block intend* - use 4 spaces to indent blocks
+
 == Headers
 
 * *#define guard* - Use always guards to prevent multiple inclusion, e.g.
