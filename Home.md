@@ -13,7 +13,7 @@ Linux.tar.gz)
 ### For developers
 [Jenkins](http://ci2.nti.tul.cz/) - test builds dashboard
 
-[Code style](http://github.com/flow123d/wiki/Code-Style)
+[Code Style](https://github.com/flow123d/flow123d/wiki/Code-Style)
 
 [Online GitHub Markdown Editor](http://jbt.github.io/markdown-editor/#)
 
