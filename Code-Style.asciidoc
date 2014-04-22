@@ -43,7 +43,7 @@ inclusions in other included headers.
 
 * *use const* - Use `const` specifier to improve readability.
 
-* *Constatnts* - Use `enum` instead of `#define`.
+* *Constants* - Use `enum` instead of `#define`.
 
 == Classes
 
