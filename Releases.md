@@ -1,4 +1,3 @@
-# Releases
 ## release 1.8.0
 [Changes](http://bacula.nti.tul.cz/~jan.brezina/flow123d_packages/1.8.0/CHANGES.md)
 
