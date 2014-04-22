@@ -1,15 +1,17 @@
 == Naming rules
 
-* *General rule* - Descriptive names. Do not worry about long names. Avoid abbreviations unless they are widely known.
+* *General rule* - Descriptive names. Do not worry about long names. Avoid abbreviations unless they are widely known. Do not repeat class name in its members.
 
 [green]#Good#
 ```
 int mpi_rank;
+int Line::length();
 ```
 
 [red]#Bad#
 ```
 int rank;
+int Line::line_length();
 ```
 
 * *variables, functions* - lower case, under score to separate words
