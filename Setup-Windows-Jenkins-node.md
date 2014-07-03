@@ -22,9 +22,10 @@
 	*** Query: Please enter the password:
 	*** Query: Reenter:
 	```
-  1. Create `Jenkins` windows local user.
-  1. Backup `c:\cygwin\etc\passwd`, run
+   1. Create `Jenkins` windows local user.
+   1. Backup `c:\cygwin\etc\passwd`, run
 	```
 	/bin/mkpasswd -l –u Jenkins >> /etc/passwd 
 	```     
-  1. start the server with: `cygrunsrv -S sshd` ; or through services configuration page (not sure if it is started on restart)
+   1. start the server with: `cygrunsrv -S sshd` ; or through services configuration page 
+	(not sure if it is started on restart)
