@@ -1,0 +1,29 @@
+1. Install Cygwin with: openssh (including server), git, cmake, make, perl, python, Latex, gfortran, g++, gcc, doxygen, graphviz
+   This may take an hour. Choose only requested packages, use a server with fast connection (from Czech e.g. Czech or German universities)
+1. Setup SSH daemon 
+   (see http://docs.oracle.com/cd/E24628_01/install.121/e22624/preinstall_req_cygwin_ssh.htm)
+   A.  Ensure, that OpenSSH and MKSNT are not in use. Edit PATH variable at 
+  `My Computer > Properties > Advanced > Edit variables`, remove OpenSSH\bin and `mksnt`. Stop SSH service provided by OpenSSH or MKS: ` My Computer > Manage > Services and applications`
+
+   A. Add `set CYGWIN=binmode ntsec` into `C:\cygwin\Cygwin.bat`.
+   A. Check installation: run `Cygwin.bat` and `cygrunsrv -h`.
+   A. run `ssh-host-config` answers to magic quastions:
+```
+*** Query: Should privilege separation be used? <yes/no>: yes
+*** Query: New local account 'sshd'? <yes/no>: yes
+*** Query: Do you want to install sshd as a service?
+*** Query: <Say "no" if it is already installed as a service> <yes/no>: yes
+*** Query: Enter the value of CYGWIN for the deamon: [] binmode ntsec
+*** Query: Do you want to use a different name? (yes/no) yes
+*** Query: Enter the new user name: ssh_cyg_server
+*** Query: Reenter: ssh_cyg_server
+*** Query: Create new privileged user account 'ssh_cyg_server'? (yes/no) yes
+*** Query: Please enter the password:
+*** Query: Reenter:
+
+  A. Create `Jenkins` windows local user.
+  A. Backup `c:\cygwin\etc\passwd`, run
+```
+/bin/mkpasswd -l –u Jenkins >> /etc/passwd 
+```     
+  A. start the server with: `cygrunsrv -S sshd` ; or through services configuration page (not sure if it is started on restart)
