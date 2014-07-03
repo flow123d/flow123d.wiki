@@ -21,7 +21,7 @@
 *** Query: Create new privileged user account 'ssh_cyg_server'? (yes/no) yes
 *** Query: Please enter the password:
 *** Query: Reenter:
-
+```
   1. Create `Jenkins` windows local user.
   1. Backup `c:\cygwin\etc\passwd`, run
 ```
