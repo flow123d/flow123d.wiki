@@ -9,22 +9,22 @@
    1. Add `set CYGWIN=binmode ntsec` into `C:\cygwin\Cygwin.bat`.
    1. Check installation: run `Cygwin.bat` and `cygrunsrv -h`.
    1. run `ssh-host-config` answers to magic quastions:
-```
-*** Query: Should privilege separation be used? <yes/no>: yes
-*** Query: New local account 'sshd'? <yes/no>: yes
-*** Query: Do you want to install sshd as a service?
-*** Query: <Say "no" if it is already installed as a service> <yes/no>: yes
-*** Query: Enter the value of CYGWIN for the deamon: [] binmode ntsec
-*** Query: Do you want to use a different name? (yes/no) yes
-*** Query: Enter the new user name: ssh_cyg_server
-*** Query: Reenter: ssh_cyg_server
-*** Query: Create new privileged user account 'ssh_cyg_server'? (yes/no) yes
-*** Query: Please enter the password:
-*** Query: Reenter:
-```
+	```
+	*** Query: Should privilege separation be used? <yes/no>: yes
+	*** Query: New local account 'sshd'? <yes/no>: yes
+	*** Query: Do you want to install sshd as a service?
+	*** Query: <Say "no" if it is already installed as a service> <yes/no>: yes
+	*** Query: Enter the value of CYGWIN for the deamon: [] binmode ntsec
+	*** Query: Do you want to use a different name? (yes/no) yes
+	*** Query: Enter the new user name: ssh_cyg_server
+	*** Query: Reenter: ssh_cyg_server
+	*** Query: Create new privileged user account 'ssh_cyg_server'? (yes/no) yes
+	*** Query: Please enter the password:
+	*** Query: Reenter:
+	```
   1. Create `Jenkins` windows local user.
   1. Backup `c:\cygwin\etc\passwd`, run
-```
-/bin/mkpasswd -l –u Jenkins >> /etc/passwd 
-```     
+	```
+	/bin/mkpasswd -l –u Jenkins >> /etc/passwd 
+	```     
   1. start the server with: `cygrunsrv -S sshd` ; or through services configuration page (not sure if it is started on restart)
