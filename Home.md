@@ -21,4 +21,4 @@ Linux.tar.gz)
 
 [GIT useful comands](https://github.com/flow123d/flow123d/wiki/git-useful)
 
-[Setup Windows Jenkins Node]
+[Setup Windows Jenkins Node](https://github.com/flow123d/flow123d/wiki/Setup-Windows-Jenkins-node)
