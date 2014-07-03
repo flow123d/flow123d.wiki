@@ -20,3 +20,5 @@ Linux.tar.gz)
 [GIT Howto and project workflow](https://github.com/flow123d/flow123d/wiki/Flow123d-workflow)
 
 [GIT useful comands](https://github.com/flow123d/flow123d/wiki/git-useful)
+
+[Setup Windows Jenkins Node]
