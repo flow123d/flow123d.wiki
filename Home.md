@@ -13,12 +13,14 @@ Linux.tar.gz)
 ### For developers
 [Jenkins](http://ci2.nti.tul.cz/) - test builds dashboard
 
-[Code Style](https://github.com/flow123d/flow123d/wiki/Code-Style)
+[Code Style](/flow123d/flow123d/wiki/Code-Style)
 
 [Online GitHub Markdown Editor](http://jbt.github.io/markdown-editor/#)
 
-[GIT Howto and project workflow](https://github.com/flow123d/flow123d/wiki/Flow123d-workflow)
+[GIT Howto and project workflow](/flow123d/flow123d/wiki/Flow123d-workflow)
 
-[GIT useful comands](https://github.com/flow123d/flow123d/wiki/git-useful)
+[GIT useful comands](/flow123d/flow123d/wiki/git-useful)
 
-[Setup Windows Jenkins Node](https://github.com/flow123d/flow123d/wiki/Setup-Windows-Jenkins-node)
+[Setup Windows Jenkins Node](/flow123d/flow123d/wiki/Setup-Windows-Jenkins-node)
+
+[Editing flow123d.github.io](/flow123d/flow123d/wiki/Manual-for-flow123d.github.io)
