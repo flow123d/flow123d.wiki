@@ -1,3 +1,6 @@
+1. Create Windows user under which the test will run. The path to Jenkins work dir has to be 
+   30 characters maximum. Standard form is: `C:\cygwin64\home\USER\` where USER name is 12 characters
+   maximum.
 1. Install Cygwin with: openssh (including server), git, cmake, make, perl, python, Latex, gfortran, g++, gcc, doxygen, graphviz, unzip
    This may take an hour. Choose only requested packages, use a server with fast connection (from Czech e.g. Czech or German universities)
 1. Install NSIS packging tool [[download]](http://nsis.sourceforge.net/Download)
@@ -33,7 +36,10 @@
    1. start the server with: `cygrunsrv -S sshd` ; or through services configuration page 
 
 1. Register new node in Jenkins. 
-   Set `PYTHONPATH=/home/Jenkins/local/lib/python2.7/site-packages`.
+   Set `PYTHONPATH=/home/Jenkins/local/lib/python2.7/site-packages`. Set PATH to Java, Latex, and NSIS
+   either on the node or in Jenkins configuration of the node. ATTENTION, PATH set in Jenkins configuration
+   use no escaping of spaces, thus one can use, e.g. `PATH=/cygwin/c/Program Files/NSIS:/cygwin/c/usr/bin`.
+   
 1. Install python setup tools:
    ```
    wget http://peak.telecommunity.com/dist/ez_setup.py
