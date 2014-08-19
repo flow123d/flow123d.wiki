@@ -1,18 +1,25 @@
-When you want to change content of http://flow123d.github.io (Homepage of Flo123d), then you have to clone git repository of this page:
+Homepage uses [GitHub Pages](https://pages.github.com/). It means that we can use static generator called [Jekyll](http://jekyllrb.com/) and we do use it.
+
+When you want to change content of [flow123d.github.io](http://flow123d.github.io) (Homepage of Flo123d), then you needn't to install anything, but it wise to follow this instruction. You have to have installed [Ruby](https://www.ruby-lang.org/en/) and [Bundler](http://bundler.io/). Ruby and Bundler are part of the most Linux distributions. Thus it is not necessary to install them from source code in most cases.
+
+When you have all required tools, then you have to type following commands:
 
 ```bash
 git clone git@github.com:flow123d/flow123d.github.io.git
+cd flow123d.github.io
+bundle install
+jekyll server --watch
 ```
 
-Then you can do edits of this page.
+Then you can open URL: http://localhost:4000 and see the same pages as at [flow123d.github.io](http://flow123d.github.io). When you change some some file, then Jekyll monitor all files and directories in current directory and it rebuilds web pages on the fly. When you are happy with result, you can commit and push changes to repository.
 
-## Adding New Version
+## Adding Description of New Flow123d Version 
 
 When you want to create pages for new release of Flow123d, then you have to do three things.
 
 1. Create directory corresponding to new version. The best practice is to copy `night_builds` to e.g. `1.9.0`
 2. Modify content of new directory
-3. Modify file `javascripts/main.js` (add new item to array version). e.g.:
+3. Modify file `javascripts/main.js` (add new item to the beginning of array `versions`). e.g.:
 
 ```javascript
 var versions = [
