@@ -1,6 +1,6 @@
 Homepage uses [GitHub Pages](https://pages.github.com/). It means that we can use static generator called [Jekyll](http://jekyllrb.com/) and we do use it.
 
-When you want to change content of [flow123d.github.io](http://flow123d.github.io) (Homepage of Flo123d), then you needn't to install anything, but it wise to follow this instruction. You have to have installed [Ruby](https://www.ruby-lang.org/en/) and [Bundler](http://bundler.io/). Ruby and Bundler are part of the most Linux distributions. Thus it is not necessary to install them from source code in most cases.
+When you want to change content of [flow123d.github.io](http://flow123d.github.io) (Homepage of Flo123d), then you needn't to install anything, but it wise to follow this instruction. You have to have installed [Ruby](https://www.ruby-lang.org/en/), [Node.js](http://nodejs.org/) and [Bundler](http://bundler.io/). Ruby, Node.js and Bundler are usually part of Linux distributions. Thus it is not necessary to install them from source code in most cases.
 
 When you have all required tools, then you have to type following commands:
 
