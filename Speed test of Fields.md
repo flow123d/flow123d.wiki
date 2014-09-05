@@ -1,1 +1,0 @@
-[Results of the speed test of Fields subsystem](bacula.nti.tul.cz/~jan.brezina/flow123d_doc/speed_test/field_speed_test.pdf)
