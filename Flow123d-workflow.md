@@ -1,11 +1,21 @@
 # Git repositories 
-We use [GitHub workflow](http://scottchacon.com/2011/08/31/github-flow.html) where all developers push to common central [repository](https://github.com/flow123d/flow123d).  However, work on separate forks can be preferred for external collaborators or developers who has problem to stick to this rules.
+We use [GitHub workflow](http://scottchacon.com/2011/08/31/github-flow.html) where all developers push to common central [repository](https://github.com/flow123d/flow123d).  However, work on separate forks can be preferred for external collaborators or developers who has problem to stick to these rules.
 
+### Master branch
+The master branch is the most advanced but still stable branch. That means, we want to merge all completed topic branches there, but any changes to this branch should not break builds or tests. Developers should not commit to the master directly, but rather use topic branch, check that it pass integration tests, underway pull request and review and finally merge the topic branch to the master. Direct commit to the master is possible only for simple fixes, changes in directory structure or in the build and integration configurations. The integration server test release builds and produce installation packages for the master.
 
 ### Topic branches
-Use a topic branch for every change that can not be done in one day or in one commit. Then name convention is `<developer>_<topic>` where `<developer>` is shortcut (initials) of the main developer of the branch and `<topic>` is **descriptive name** for the new feature, e.g. `JB_richards_equation`.
+Use a topic branch for every change that can not be done in one day or in one commit. Then name convention is `<developer>_<topic>` where `<developer>` is a shortcut (initials) of the main developer of the branch and `<topic>` is **descriptive name** for the new feature, e.g. `JB_richards_equation`.
 
-**Never do formatting changes in topic branch.** This makes code reviewing very difficult. Do format changes directly in master within commit not containing anything else.
+**Avoid formatting changes** in topic branch. This makes code reviewing very difficult. Do format changes directly in master within commit not containing anything else.
+
+**Avoid changes in directory structure** in topic branch. This also worsen reviewing and more over may need changes in the build setup. These changes should be done in master or release and propagate to topic branches as soon as possible.
+
+
+### Release branches
+Release branches include release candidate branches (named by scheme X.Y.Z_rc) and finished branches (named like X.Y.Z). Release candidate branches should be also stable like the master, but they merge only selected
+features. A topic branch should be preferably merged to the release branch if the topic is planed to come int that release. Later the whole release branch is merged into the master. Keep in mind that, we can never merge the master to the release. The integration server test release builds and produce installation packages for the release branches (this must be setup for every release branch).
+
 
 ### Workflow ##
 1. Read an issue you want to work on, assign it to yourself (if not done yet).
