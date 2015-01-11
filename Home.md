@@ -19,7 +19,7 @@ Linux.tar.gz)
 
 [GIT Howto and project workflow](/flow123d/flow123d/wiki/Flow123d-workflow)
 
-[GIT useful comands](/flow123d/flow123d/wiki/git-useful)
+[GIT tips and tricks](/flow123d/flow123d/wiki/git-tips)
 
 [Setup Windows Jenkins Node](/flow123d/flow123d/wiki/Setup-Windows-Jenkins-node)
 
