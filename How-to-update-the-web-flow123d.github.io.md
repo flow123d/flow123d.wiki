@@ -34,3 +34,14 @@ var versions = [
   }
 ]
 ```
+
+### General steps when publishing new release
+- Make sure that all working branches are merged back.
+- Make the release branch with name X.Y.Z, possible patches should 
+  derive its own branch.
+- Update documentation. 
+- Update CHANGES.
+- Make sure that all builds run and are published on Bacula.
+- On Bacula, copy publish directory x.y.z to x.y.z_release.
+- Update the web: main.js, features, changes, readme
+- Check that all links work.
