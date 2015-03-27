@@ -17,6 +17,19 @@ jekyll server --watch
 
 Then you can open URL: http://localhost:4000 and see the same pages as at [flow123d.github.io](http://flow123d.github.io). When you change some some file, then Jekyll monitor all files and directories in current directory and it rebuilds web pages on the fly. When you are happy with result, you can commit and push changes to repository.
 
+## General steps when publishing new release
+1. Make sure that all working branches are merged back.
+2. Make the release branch with name X.Y.Z, possible patches should 
+  derive its own branch.
+3. STDOUT cleanup.
+3. Update documentation. 
+4. Update CHANGES.
+5. Make sure that all builds run and are published on Bacula.
+6. On Bacula, copy publish directory x.y.z to x.y.z_release.
+5. Update the web: main.js, features, changes, readme
+8. Check that all links work.
+
+
 ## Adding Description of New Flow123d Version 
 
 When you want to create pages for new release of Flow123d, then you have to do three things.
@@ -35,13 +48,3 @@ var versions = [
 ]
 ```
 
-### General steps when publishing new release
-- Make sure that all working branches are merged back.
-- Make the release branch with name X.Y.Z, possible patches should 
-  derive its own branch.
-- Update documentation. 
-- Update CHANGES.
-- Make sure that all builds run and are published on Bacula.
-- On Bacula, copy publish directory x.y.z to x.y.z_release.
-- Update the web: main.js, features, changes, readme
-- Check that all links work.
