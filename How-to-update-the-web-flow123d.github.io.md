@@ -26,6 +26,10 @@ Then you can open URL: http://localhost:4000 and see the same pages as at [flow1
 4. Update CHANGES.
 5. Make sure that all builds run and are published on Bacula.
 6. On Bacula, copy publish directory x.y.z to x.y.z_release.
+7. Convert CHANGES.md and README.md to html, using e.g. pandoc tool:
+
+	pandoc README.md -f markdown -t html -s -o README.html
+
 5. Update the web: main.js, features, changes, readme
 8. Check that all links work.
 
