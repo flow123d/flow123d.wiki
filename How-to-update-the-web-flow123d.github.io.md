@@ -32,6 +32,8 @@ Then you can open URL: http://localhost:4000 and see the same pages as at [flow1
 
 5. Update the web: main.js, features, changes, readme
 8. Check that all links work.
+9. Upload to repository (publish)
+1. Create release tag.
 
 
 ## Adding Description of New Flow123d Version 
