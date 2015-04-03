@@ -28,15 +28,19 @@ Then you can open URL: http://localhost:4000 and see the same pages as at [flow1
 6. On Bacula, copy publish directory x.y.z to x.y.z_release.
 7. Convert CHANGES.md and README.md to html, using e.g. pandoc tool:
 
-	pandoc README.md -f markdown -t html -s -o README.html
+```
+pandoc README.md -f markdown -t html -s -o README.html
+```
 
 5. Update the web: main.js, features, changes, readme
 8. Check that all links work.
 9. Upload to repository (publish)
 1. Create release tag, eg. for release 1.8.2 (within 1.8.2 branch):
 
-	git tag -a release_1.8.2 -m "Release 1.8.2"
-	git push origin release_1.8.2
+```
+git tag -a release_1.8.2 -m "Release 1.8.2"
+git push origin release_1.8.2
+```
 
 
 ## Adding Description of New Flow123d Version 
