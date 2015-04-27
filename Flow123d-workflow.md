@@ -30,6 +30,15 @@ After update, the submodule repository appears to be in detached head state even
 
     git submodule foreach -q --recursive 'branch="$(git config -f .gitmodules submodule.$name.branch)"; git checkout $branch'
 
+#### Submodule versions
+Changes in the submodule should be referred to by specific branches. Consider the example of the deal.II library:
+* The repository flow123d/dealii has the branch fork_v8.2.1 which is derived from the release 8.2.1 and contains necessary changes in the CMake scripts for integration into Flow123d.
+* For any change in the library code there should be a branch named fork_v8.2.1_modX.Y.Z, where the numbers X,Y,Z reflect:
+X = changes in interface,
+Y = added functionality,
+Z = patch
+
+
 
 ### Workflow ##
 1. Read an issue you want to work on, assign it to yourself (if not done yet).
