@@ -17,6 +17,20 @@ Release branches include release candidate branches (named by scheme X.Y.Z_rc) a
 features. A topic branch should be preferably merged to the release branch if the topic is planed to come int that release. Later the whole release branch is merged into the master. Keep in mind that, we can never merge the master to the release. The integration server test release builds and produce installation packages for the release branches (this must be setup for every release branch).
 
 
+### Git Submodules
+Git supports using other repositories within the actual project as a subdirectory. If a project contains a submodule then initially the submodule directory is empty. After cloning the main project repository, one has to call
+
+    git submodule update --init
+
+When someone makes a change in the submodule, other developers have to manually synchronize their repositories to reflect the change:
+
+    git submodule update --remote
+
+After update, the submodule repository appears to be in detached head state even though it tracks a particular branch (see the file .gitmodules). To see the correct branch, one may run the command
+
+    git submodule foreach -q --recursive 'branch="$(git config -f .gitmodules submodule.$name.branch)"; git checkout $branch'
+
+
 ### Workflow ##
 1. Read an issue you want to work on, assign it to yourself (if not done yet).
    **Simple issue** - make resolving commit, close it
