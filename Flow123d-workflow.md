@@ -58,8 +58,9 @@ Note, that git stores particular commit for every submodule and update submodule
   NOT TESTED YET!
 
 - Set submodules to HEAD of the branches they track and resolve Detached Head (useful for direct changes in submodules):
-
+```
     make checkout-submodule-branches
+```
 
 #### Submodule versions
 Changes in the submodule should be referred to by specific branches. Consider the example of the deal.II library:
