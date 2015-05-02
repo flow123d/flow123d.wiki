@@ -18,17 +18,48 @@ features. A topic branch should be preferably merged to the release branch if th
 
 
 ### Git Submodules
-Git supports using other repositories within the actual project as a subdirectory. If a project contains a submodule then initially the submodule directory is empty. After cloning the main project repository, one has to call
+A git submodule is another repository mapped to a subdirectory of the main repository. In particular, the flow123d repository use sumbodules:
+
+| submodule | dir        | repo                           |
+|-----------|------------|--------------------------------|
+| dealii    | src/dealii | git@github.com/flow123d/dealii |
+
+Submodules are configures in the file `.gitmodules`. However this file is not processed automatically after `git clone`. 
+One have to call 
 
     git submodule update --init
 
-When someone makes a change in the submodule, other developers have to manually synchronize their repositories to reflect the change:
+This performs two tasks: first, it set git configuration according to `.gitmodules`; second, it updates all submodules from their remote repositories.
+However, in order to simplify this, the main makefile contains mechanism to perform this step automatically. Main work is done in rule `update-submodules`.
+We actually use also configuration file `.gitmodules_https` to force submodules to use HTTPS access whenever the main repository do so.
+Note, that git stores particular commit for every submodule and update submodule dirctories to that commit, i.e. to DETACHED HEAD.
+
+#### Submodule workflow
+- To force update of submodules:
+
+	make update-submodules
+
+- To change the commit of a submodule (e.g. in developement branch), e.g. for dealii submodule:
+
+	cd src/dealii
+	git checkout <PARTICULAR_COMMIT>
+	cd ../..
+	git add src/dealii
+	git commit ...
+
+   So, the changes in submodule link is part of the commit to the flow123d repository. And so it is just part of particular branch.
+
+- In order to move all submodules to the HEAD of the branch they track:
 
     git submodule update --remote
+    git add src/dealii
+    git commit ...
+  
+  NOT TESTED YET!
 
-After update, the submodule repository appears to be in detached head state even though it tracks a particular branch (see the file .gitmodules). To see the correct branch, one may run the command
+- Set submodules to HEAD of the branches they track and resolve Detached Head (useful for direct changes in submodules):
 
-    git submodule foreach -q --recursive 'branch="$(git config -f .gitmodules submodule.$name.branch)"; git checkout $branch'
+    make checkout-submodule-branches
 
 #### Submodule versions
 Changes in the submodule should be referred to by specific branches. Consider the example of the deal.II library:
@@ -38,7 +69,12 @@ X = changes in interface,
 Y = added functionality,
 Z = patch
 
-
+Modification version is just a version of the fork and therefore independent of the deal.ii version. Possible future branches:
+```
+fork_v8.2.1_mod0.1.0 - add some functionality
+fork_v8.2.1_mod0.1.1 - change implementation, fix error
+fork_v8.3.2_mod1.1.0 - merge newer deal.ii release which implies change in the library interface (need changes in flow123d)
+```
 
 ### Workflow ##
 1. Read an issue you want to work on, assign it to yourself (if not done yet).
