@@ -26,9 +26,9 @@ A git submodule is another repository mapped to a subdirectory of the main repos
 
 Submodules are configures in the file `.gitmodules`. However this file is not processed automatically after `git clone`. 
 One have to call 
-
+```
     git submodule update --init
-
+```
 This performs two tasks: first, it set git configuration according to `.gitmodules`; second, it updates all submodules from their remote repositories.
 However, in order to simplify this, the main makefile contains mechanism to perform this step automatically. Main work is done in rule `update-submodules`.
 We actually use also configuration file `.gitmodules_https` to force submodules to use HTTPS access whenever the main repository do so.
@@ -36,25 +36,25 @@ Note, that git stores particular commit for every submodule and update submodule
 
 #### Submodule workflow
 - To force update of submodules:
-
+```
 	make update-submodules
-
+```
 - To change the commit of a submodule (e.g. in developement branch), e.g. for dealii submodule:
-
+```
 	cd src/dealii
 	git checkout <PARTICULAR_COMMIT>
 	cd ../..
 	git add src/dealii
 	git commit ...
-
+```
    So, the changes in submodule link is part of the commit to the flow123d repository. And so it is just part of particular branch.
 
 - In order to move all submodules to the HEAD of the branch they track:
-
+```
     git submodule update --remote
     git add src/dealii
     git commit ...
-  
+```  
   NOT TESTED YET!
 
 - Set submodules to HEAD of the branches they track and resolve Detached Head (useful for direct changes in submodules):
