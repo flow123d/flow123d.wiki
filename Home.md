@@ -23,4 +23,4 @@ Linux.tar.gz)
 
 [Setup Windows Jenkins Node](/flow123d/flow123d/wiki/Setup-Windows-Jenkins-node)
 
-[Editing flow123d.github.io](/flow123d/flow123d/wiki/Manual-for-flow123d.github.io)
+[Editing flow123d.github.io](/flow123d/flow123d/wiki/How-to-update-the-web-flow123d.github.io)
