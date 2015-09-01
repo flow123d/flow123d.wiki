@@ -31,6 +31,14 @@ Then you can open URL: http://localhost:4000 and see the same pages as at [flow1
 ```
 pandoc README.md -f markdown -t html -s -o README.html
 ```
+8. Remove html header, leav only contents of ```<body>```
+9. Add Jekyll header, e.g.
+```
+---
+title: Flow123d - Changes
+layout: page
+---
+``` 
 
 5. Update the web: main.js, features, changes, readme
 8. Check that all links work.
