@@ -29,9 +29,8 @@ Then you can open URL: http://localhost:4000 and see the same pages as at [flow1
 7. Convert CHANGES.md and README.md to html, using e.g. pandoc tool:
     ```
     pandoc README.md -f markdown -t html -s -o README.html
-    ```
-	
-8. Remove html header, leav only contents of ```<body>```
+    ```	
+8. Remove html header, leave only contents of ```<body>```
 9. Add Jekyll header, e.g.
     ```	
     ---
