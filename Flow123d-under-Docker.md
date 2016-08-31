@@ -1,0 +1,171 @@
+# Installing docker
+
+Installation steps are very thoroughly described at [official pages](https://docs.docker.com/engine/installation/) for all major platforms:
+[Linux](https://docs.docker.com/engine/installation/linux/), [Windows](https://docs.docker.com/engine/installation/windows/) and [Mac OS X](https://docs.docker.com/engine/installation/mac/). Even thou there exists non official repositories which contain docker (such as `docker.io` for ubuntu) it is recomended to install docker-engine from official pages.
+
+## Additional install steps
+On Linux only root can control docker by default. This can however be changed by adding `user` to group `docker` (logout and login required):
+```bash
+sudo groupadd docker                # create group if not exists
+sudo gpasswd -a USER-NAME docker    # add user USER-NAME to group docker
+sudo service docker restart         # restart service
+```
+
+# Understanding docker
+
+## The Docker deamon
+the Docker daemon runs on a host machine. The user does not directly interact with the daemon, but instead through the Docker client.
+
+## The Docker client
+The Docker client, in the form of the docker binary, is the primary user interface to Docker. It accepts commands from the user and communicates back and forth with a Docker daemon.
+
+## The Docker Image
+A Docker image is a read-only template. For example, an image could contain an Ubuntu operating system with Apache and your web application installed. **Images are used to create Docker containers**.
+
+## The Docker Container
+Each container is created from a **Docker image**. Docker containers can be run, started, stopped, moved, and deleted. Can be imagined as another layer on top of docker image.
+
+
+### Example
+Shipping software flow123d can be done using `images`. User downloads image which contains several layers. Starting with operating system then necessary libraries and finally compiled flow123d software. In order to run flow123d software we have to run image first. This will create container in which there will be extra layer on top for the current session. If Containers are independent thus running another container from the *same* image will not interrupt firsts container execution.
+
+|    |  *Image*  |   |    |    *Container*    |
+|:--:|:---------:|:-:|:--:|:-----------------:|
+|    |           |   | 4. |**current session**|
+| 3. |  Flow123d |   | 3. |      Flow123d     |
+| 2. | libraries |   | 2. |     libraries     |
+| 1. |   ubuntu  |   | 1. |       ubuntu      |
+
+
+# Volumes
+
+IO communication from `host` to `container` and vice versa can be done using volumes. Although its possible so copy single files using command [`docker cp`](https://docs.docker.com/v1.8/reference/commandline/cp/) its more convenient to mount entire directory when dealing with multiple files: 
+
+```
++------------+           +----------+
+| Container  |           |   Host   |
++-----+------+           +----+-----+
+      |                       |
+      |                 mount | volume
+      |                       |
+      |   +---------------+   |
+      +-->| shared volume |<--+
+          +---------------+
+```
+
+Docker allows mounting multiple volumes (by default with read-write access). To mount a volume specify flag `-v` in `docker run` command, `-v HOST-PATH:CONTAINER-PATH`:
+
+```sh
+me@localhost MINGW64 ~
+$ docker run -ti --rm -v /c/Users/Jan-Hybs/:/home/windows ubuntu:14.04
+root@7200dc711c05:/# ll /home/
+total 24
+drwxr-xr-x  3 root root   4096 Aug 31 18:10 ./
+drwxr-xr-x 35 root root   4096 Aug 31 18:10 ../
+drwxrwxrwx  1 1000 staff 16384 Aug 31 17:47 windows/
+```
+
+# Working with Docker
+
+## How to run and a container
+In order to run an container we first must have image available. Docker offers image hosting service which enables user to download many images from the internet. 
+For example if we want to run `ubuntu version 14.04` we will execute:
+```
+docker run -ti ubuntu:14.04
+```
+This command will tries to find image `ubuntu:14.04` on local, if it doesn't exists it will download image from docker hub registry:
+```
+Unable to find image 'ubuntu:14.04' locally
+14.04: Pulling from library/ubuntu
+
+862a3e9af0ae: Pull complete
+6498e51874bf: Pull complete
+159ebdd1959b: Pull complete
+0fdbedd3771a: Pull complete
+7a1f7116d1e3: Pull complete
+Digest: sha256:5b5d48912298181c3c80086e7d3982029b288678fccabf2265899199c24d7f89
+Status: Downloaded newer image for ubuntu:14.04
+```
+
+and thanks to flags `-t` (assigns a pseudo-tty or terminal inside the new container) and `-i` (allows you to make an interactive connection by grabbing the standard in (STDIN) of the container) we will be in terminal of `ubuntu` version 14.04.
+
+---
+
+**Every container and image has unique ID by which is referenced**. In this case random hash id assigned was `b172ecf6d938` which is only the beginning, full ID in this case was `b172ecf6d938191ec38c01b32cfab01884896171b5dea75d2517e7c592435855`
+
+```sh
+root@b172ecf6d938:/# cat /etc/*release | grep ID
+DISTRIB_ID=Ubuntu
+ID=ubuntu
+ID_LIKE=debian
+VERSION_ID="14.04"
+root@b172ecf6d938:/#
+```
+
+## How to load image from file
+
+Shipping flow123d will be done using image file. To load image into your local hub registry. If we want to run image named `my-image` we execute:
+
+```sh
+me@localhost MINGW64 ~
+$ docker run -ti --rm my-image
+
+Unable to find image 'my-image:latest' locally
+Pulling repository docker.io/library/my-image
+C:\Program Files\Docker Toolbox\docker.exe: Error: image library/my-image not found.
+See 'C:\Program Files\Docker Toolbox\docker.exe run --help'.
+```
+
+and should get error since no such image exists at official repository. In order to load our own image to local repository, we do following:
+1) download image (`tar.gz` archive) from the internet
+2) load image to repository using `load` command:
+
+```sh
+me@localhost  MINGW64 ~
+$ docker load < myimage.tar.gz
+
+me@localhost  MINGW64 ~
+$ docker run -ti --rm my-image
+root@d870d4e8e90c:/# whoami
+root
+root@d870d4e8e90c:/#
+```
+
+## Removing old images and containers
+
+By default Docker does not remove old containers, this can be changed with flag `--rm` during docker run execution:
+```
+$ docker run -ti --rm my-image
+root@d870d4e8e90c:/# 
+```
+If we exit terminal there will be no remains after container. If we do no specify flag `--rm` we will have to remove remains late manually by calling `docker rm <container-id>`.
+
+Important fact is that **only changes made inside container will take place on disk due to layering**. 
+
+### Listing images and containers
+
+To delete image or container we need to know their ID. To list all images execute command `docker images`:
+```
+$ docker images
+
+REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+my-image            latest              36be0a3800ab        13 minutes ago      188 MB
+ubuntu              14.04               4a725d3b3b1c        4 days ago          188 MB
+```
+
+To list all **running** containers execute command `docker ps`:
+```
+$ docker ps
+CONTAINER ID      IMAGE             COMMAND           CREATED           STATUS                       NAMES
+a0274d2c76ec      ubuntu:14.04      "/bin/bash"       6 minutes ago     Up 6 minutes                 awesome_leavitt
+```
+
+To list **all** containers execute command `docker ps ` with flag `-a`:
+```
+$ docker ps -a
+CONTAINER ID      IMAGE             COMMAND           CREATED           STATUS                       NAMES
+a0274d2c76ec      ubuntu:14.04      "/bin/bash"       7 minutes ago     Up 7 minutes                 awesome_leavitt
+8c0ee3cc4706      my-image          "/bin/bash"       8 minutes ago     Exited (0) 8 minutes ago     suspicious_snyder
+```
+
+Deleting image can be done using command `docker rmi <image-id>` and deleting container can be done using command `docker rm <container-id>`. Note: if name is present, we can use name instead of id.
