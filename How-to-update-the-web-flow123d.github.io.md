@@ -23,13 +23,14 @@ Then you can open URL: http://localhost:4000 and see the same pages as at [flow1
   derive its own branch.
 3. STDOUT cleanup.
 3. Update documentation. 
-4. Update CHANGES.
+4. Update CHANGES, version.
 5. Make sure that all builds run and are published on Bacula.
 6. On Bacula, copy publish directory x.y.z to x.y.z_release.
 7. Convert CHANGES.md and README.md to html, using e.g. pandoc tool:
     ```
     pandoc README.md -f markdown -t html -s -o README.html
     ```	
+    or 'bin/md_convert.py'	
 
 8. Remove html header, leave only contents of ```<body>```
 9. Add Jekyll header, e.g.
