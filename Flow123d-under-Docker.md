@@ -169,3 +169,95 @@ a0274d2c76ec      ubuntu:14.04      "/bin/bash"       7 minutes ago     Up 7 min
 ```
 
 Deleting image can be done using command `docker rmi <image-id>` and deleting container can be done using command `docker rm <container-id>`. Note: if name is present, we can use name instead of id.
+
+
+
+# Developing under Docker
+
+Easiest way to develop under Docker environment is to `mount` project you want to work on. This can be easily done by flag '-v' in `docker run` command. Following command will mount whole home directory to docker so all files can be easily accessed.
+
+<pre>
+jan-hybs@janhybs ~ $ whoami
+jan-hybs
+jan-hybs@janhybs ~ $ docker run -ti --rm <strong>-v /home/jan-hybs/:/home/jan-hybs</strong> flow123d/base
+root@bb8eaaa6f3aa:/# 
+</pre>
+
+## How to not be root
+
+While in docker by default you are `root`. If you mount any volume using flag `-v` you are still root so file permissions on mounted volume can change to `root`. 
+
+### Solution 1
+To change default user we can specify flag `-u` during command `docker run`. We supply your user id and group id `-u <uid>:<gid>`. To obtain your `uid` and `gid` simply run `id -u` and `id -g` (for group)
+
+One liner to specify your `uid` and `gid`:
+```
+docker run -u $(id -u):$(id -g) -ti --rm image-name
+```
+
+This will force to work under your `uid` and `gid` so privileged will be kept. Operating system however does not know any user with such `uid` and `gid` so that may cause warnings:
+
+<pre>
+jan-hybs@janhybs ~ $ docker run -u $(id -u):$(id -g) -ti --rm flow123d/base
+groups: cannot find name for group ID 1000
+I have no name!@c09da951ad61:/$ whoami
+whoami: cannot find name for user ID 1000
+</pre>
+
+And since user does not have home dir either other tools that rely on this may show other warnings:
+```
+I have no name!@88bc7cb03f66:/home$ mpiexec -np 2 pwd
+--------------------------------------------------------------------------
+Open MPI was unable to obtain the username in order to create a path
+for its required temporary directories.  This type of error is usually
+caused by a transient failure of network-based authentication services
+(e.g., LDAP or NIS failure due to network congestion), but can also be
+an indication of system misconfiguration.
+
+Please consult your system administrator about these issues and try
+again.
+--------------------------------------------------------------------------
+/home
+/home
+[88bc7cb03f66:00025] 3 more processes have sent help message help-orte-runtime.txt / orte:session:dir:nopwname
+[88bc7cb03f66:00025] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+```
+
+### Solution 2
+
+Other solution is to enter as `root` but after that switched to other user which posses same `uid` and `gid`.
+First we get our `uid` before running `docker run`:
+
+```
+jan-hybs@janhybs ~ $ id -u
+1000
+```
+
+But after running usual `docker run` we add new user which has same `uid` as current user (`addsuer`) and then switch into that account (command `su`).
+
+```sh
+jan-hybs@janhybs ~ $ id -u
+1000
+jan-hybs@janhybs ~ $ docker run -ti --rm flow123d/base-build
+root@81afaab05f6b:/# adduser --home /home/me --shell /bin/bash --uid 1000 --disabled-password --system me
+Adding system user'`me' (UID 1000) ...
+Adding new user 'me' (UID 1000) with group 'nogroup' ...
+Creating home directory '/home/me' ...
+root@81afaab05f6b:/# su me
+me@81afaab05f6b:/$ 
+```
+
+All tools will now work properly but you are required to call one command after entering docker.
+```
+me@81afaab05f6b:/home$ whoami
+me
+me@81afaab05f6b:/home$ mpiexec -np 2 pwd
+/home
+/home
+me@81afaab05f6b:/home$ 
+```
+
+To add new user use following command:
+```
+adduser --home /home/me --shell /bin/bash --uid 1000 --disabled-password --system me
+```
