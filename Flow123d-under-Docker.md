@@ -193,6 +193,52 @@ root
 root@d870d4e8e90c:/#
 ```
 
+## Creating custom image
+
+In order to create custom image or **extend existing image** we use command `docker commit`.
+
+First we start by running existing image:
+
+```sh
+jan-hybs@janhybs ~ $ docker run -ti --rm flow123d/flow-libs-dev-dbg:latest
+```
+
+And run some commands (or do something we want to preserve permanently) in this case we create directory in home dir:
+
+```sh
+root@7c8a1255f50f:/# ls -la /home/
+total 8
+drwxr-xr-x  2 root root 4096 Apr 12 20:14 .
+drwxr-xr-x 70 root root 4096 Sep  5 11:51 ..
+root@7c8a1255f50f:/# mkdir /home/foo
+root@7c8a1255f50f:/# ls -la /home/
+total 12
+drwxr-xr-x  3 root root 4096 Sep  5 11:52 .
+drwxr-xr-x 71 root root 4096 Sep  5 11:52 ..
+drwxr-xr-x  2 root root 4096 Sep  5 11:52 foo
+```
+
+**We do not exit container** but we open new terminal in which we commit changes we've done. In this case we use container ID (unique id assigned to every container or image) and we create new image with name `flow123d/flow-libs-dev-dbg:v1`.
+Naming convention is following `<user>/<repository>:<version>`. If no `version` is specified it is automatically set to `latest`. In this case ve create new version of image `flow123d/flow-libs-dev-dbg` so that we keep original image intact. We can also overwrite image completely.
+
+```sh
+jan-hybs@janhybs ~ $ docker commit 7c8a1255f50f flow123d/flow-libs-dev-dbg:v1
+sha256:fc848e9f701e1e3997603dc1ee5033bc4c01c7962fdbec319d00b9cd43f015f2
+```
+
+After commit we can terminate running container. If we run new container from image `flow123d/flow-libs-dev-dbg:v1` we will see that our work was saved:
+
+```sh
+root@7c8a1255f50f:/# exit
+
+jan-hybs@janhybs ~ $ docker run -ti --rm flow123d/flow-libs-dev-dbg:v1 
+root@e8699a70e1fb:/# ls -la /home/
+total 12
+drwxr-xr-x  3 root root 4096 Sep  5 11:52 .
+drwxr-xr-x 71 root root 4096 Sep  5 12:05 ..
+drwxr-xr-x  2 root root 4096 Sep  5 11:52 foo
+```
+
 ## Removing old images and containers
 
 By default Docker does not remove old containers, this can be changed with flag `--rm` during docker run execution:
