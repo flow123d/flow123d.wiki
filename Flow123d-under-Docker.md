@@ -4,7 +4,7 @@ Installation steps are very thoroughly described at [official pages](https://doc
 [Linux](https://docs.docker.com/engine/installation/linux/), [Windows](https://docs.docker.com/engine/installation/windows/) and [Mac OS X](https://docs.docker.com/engine/installation/mac/). Even thou there exists non official repositories which contain docker (such as `docker.io` for ubuntu) it is recomended to install docker-engine from official pages.
 
 ## Additional install steps
-On Linux only root can control docker by default. This can however be changed by adding `user` to group `docker` (logout and login required):
+On Linux only root can control docker by default. This can however be changed by adding `user` to group `docker` (logout and login required, *possible solution [here](http://superuser.com/questions/272061/reload-a-linux-users-group-assignments-without-logging-out)*):
 ```bash
 sudo groupadd docker                # create group if not exists
 sudo gpasswd -a USER-NAME docker    # add user USER-NAME to group docker
