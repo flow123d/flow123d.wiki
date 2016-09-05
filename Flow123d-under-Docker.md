@@ -102,6 +102,64 @@ VERSION_ID="14.04"
 root@b172ecf6d938:/#
 ```
 
+## How to install images
+
+Docker images can be built using `docker build` command. To build appropriate images for project `flow123d` clone the [docker-config](https://github.com/flow123d/docker-config) repository using `git clone` command:
+
+```sh
+git clone https://github.com/flow123d/docker-config.git
+```
+
+All images can be build from `Dockerfile`. A `Dockerfile` is a text document that contains all the commands a user could call on the command line to assemble an image. For project `flow123d` all necessary `Dockerfiles` are located in `dockerfiles` (in repository `docker-config`).
+
+To understand what each image contains head to [README](https://github.com/flow123d/docker-config/tree/master/dockerfiles) in `docker-config`.
+
+To build `flow123d/base` image use handy makefile which contains all rules:
+
+```sh
+cd docker-config/dockerfiles/
+make base
+```
+
+and you will see something like this:
+
+```
+
+me@localhost MINGW64 ~/Documents/projects
+$ cd docker-config/dockerfiles/
+
+me@localhost MINGW64 ~/Documents/projects/docker-config/dockerfiles (master)
+$ docker build --tag flow123d/base base
+Sending build context to Docker daemon 2.048 kB
+Step 1 : FROM ubuntu:16.04
+16.04: Pulling from library/ubuntu
+
+82659f8f1b76: Download complete
+c19118ca682d: Download complete
+8296858250fe: Download complete
+24e0251a0e2c: Download complete
+...
+---> d82f9614bc59
+Successfully built d82f9614bc59
+```
+
+And on your computer there will be new image available: 
+```
+$ docker images
+REPOSITORY        TAG       IMAGE ID       CREATED        SIZE
+flow123d/base     latest    d82f9614bc59   2 minutes ago  196.6 MB
+ubuntu            16.04     bd3d4369aebc   9 days ago     126.6 MB
+flow/install      master    0d661e3313ee   12 weeks ago   2.208 GB
+```
+
+To manually build image without makefile run following in dockerfiles directory:
+
+```sh
+docker build --tag flow123d/base base
+```
+
+The command above will assemble image which is described in [docker-config/dockerfiles/base/Dockerfile](https://github.com/flow123d/docker-config/blob/master/dockerfiles/base/Dockerfile) and tags it as `flow123d/base`.
+
 ## How to load image from file
 
 Shipping flow123d will be done using image file. To load image into your local hub registry. If we want to run image named `my-image` we execute:
