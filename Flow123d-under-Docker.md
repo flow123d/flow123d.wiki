@@ -9,6 +9,10 @@ On Linux only root can control docker by default. This can however be changed by
 sudo groupadd docker                # create group if not exists
 sudo gpasswd -a USER-NAME docker    # add user USER-NAME to group docker
 sudo service docker restart         # restart service
+
+# logout and login for this to take an affect
+# or try following:
+# exec su -l $USER
 ```
 
 # Understanding docker
