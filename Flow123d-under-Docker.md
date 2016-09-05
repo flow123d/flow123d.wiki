@@ -323,3 +323,23 @@ To add new user use following command:
 ```
 adduser --home /home/me --shell /bin/bash --uid 1000 --disabled-password --system me
 ```
+
+## Resources in docker
+
+When running container you can also specify [constrains on resources](https://docs.docker.com/engine/reference/run/#/runtime-constraints-on-resources) (such as cpu and memory):
+
+
+Example: set memory limit and disable swap memory limit, this means the processes in the container can use 300M memory and as much swap memory as they need (if the host supports swap memory).
+```sh
+$ docker run -it -m 300M --memory-swap -1 ubuntu:14.04 /bin/bash
+```
+
+## Windows 
+
+In Windows constrains will be uphelp if and only if constrains set on image `default` in VirtualBox are sufficient:
+
+In this example maximum memory allowed is 1 GiB. Using flag `-m` will only work for values under 1GB:
+
+![Limits in Windows](http://i.imgur.com/TjiEQEb.png)
+
+You can manually increase this value but it is not recommended to use value greater then half of your total memory size.
