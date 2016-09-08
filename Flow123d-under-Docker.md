@@ -333,25 +333,37 @@ again.
 
 ### Solution 2
 
-Other solution is to enter as `root` but after that switched to other user which posses same `uid` and `gid`.
-First we get our `uid` before running `docker run`:
+Other solution create new user in docker as `root` but after that switched to that user which posses same `uid` and `gid`.
+First we get our `uid` and `gid` before running `docker run`:
 
 ```
 jan-hybs@janhybs ~ $ id -u
 1000
+jan-hybs@janhybs ~ $ id -g
+1000
 ```
 
-But after running usual `docker run` we add new user which has same `uid` as current user (`addsuer`) and then switch into that account (command `su`).
+But after running usual `docker run` we add new user (and new group) which has same `uid` as current user (`addsuer`) and then switch into that account (command `su`).
 
 ```sh
-jan-hybs@janhybs ~ $ id -u
-1000
 jan-hybs@janhybs ~ $ docker run -ti --rm flow123d/base-build
-root@81afaab05f6b:/# adduser --home /home/me --shell /bin/bash --uid 1000 --disabled-password --system me
-Adding system user'`me' (UID 1000) ...
-Adding new user 'me' (UID 1000) with group 'nogroup' ...
+
+root@81afaab05f6b:/# addgroup --gid 1000 me
+Adding group 'me' (GID 1000) ...
+Done.
+
+root@81afaab05f6b:/# adduser --home /home/me --shell /bin/bash --uid 1000 --gid 1000 --disabled-password --system me
+Adding system user 'me' (UID 1000) ...
+Adding new user 'me' (UID 1000) with group 'me' ...
 Creating home directory '/home/me' ...
+
 root@81afaab05f6b:/# su me
+me@81afaab05f6b:/$ 
+```
+
+Or combining with solution 1:
+```sh
+docker run -u $(id -u):$(id -g) -ti --rm flow123d/base
 me@81afaab05f6b:/$ 
 ```
 
@@ -367,7 +379,7 @@ me@81afaab05f6b:/home$
 
 To add new user use following command:
 ```
-adduser --home /home/me --shell /bin/bash --uid 1000 --disabled-password --system me
+adduser --home /home/me --shell /bin/bash --uid 1000 --gid 1000 --disabled-password --system me
 ```
 
 ## Resources in docker
