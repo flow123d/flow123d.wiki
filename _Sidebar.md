@@ -13,6 +13,8 @@
    1. [How to not be root](/flow123d/flow123d/wiki/Flow123d-under-Docker/#how-to-not-be-root)
    1. [Resources in docker](/flow123d/flow123d/wiki/Flow123d-under-Docker/#resources-in-docker)
    1. [Windows](/flow123d/flow123d/wiki/Flow123d-under-Docker/#windows)
+ 1. [Installing Flow123d](/flow123d/flow123d/wiki/Flow123d-under-Docker/#installing-flow123d)
+   1. [Windows](/flow123d/flow123d/wiki/Flow123d-under-Docker/#windows-1)
 
 <!--
 var r=[],h5=!1;$(":header").each(function(a,b){var c=$(b),d=c.find("a"),e=c.prop("tagName"),f=Number(e[1])-1,g=c.text().trim();return"H5"==e?void(h5=!0):void(h5&&r.push(" "+"  ".repeat(f)+"1. ["+g+"](/flow123d/flow123d/wiki/Flow123d-under-Docker/"+d.attr("href")+")"))}),console.log(r.join("\n"));
