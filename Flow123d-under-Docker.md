@@ -401,3 +401,112 @@ In this example maximum memory allowed is 1 GiB. Using flag `-m` will only work 
 ![Limits in Windows](http://i.imgur.com/TjiEQEb.png)
 
 You can manually increase this value but it is not recommended to use value greater then half of your total memory size.
+
+
+# Installing Flow123d
+
+With docker, installation on all platforms is more comfortable. It will consist of importing `docker image` into your `docker environment`.
+
+## Windows
+
+Docker under system Windows uses virtualization software (such as `VirtualBox`). Flow123d installation file conveniently contains all necessary files. Flow123d can be installed by following these steps:
+
+  1. Navigate to flow123d `docker-image` [repository site](http://flow.nti.tul.cz/docker-images/) and download desired version of Flow123d. For system Windows, download `zip` file having name like this: `Flow123d-docker-windows.zip`
+
+  2. Unpack downloaded file to your desired location. File structure inside `zip` file is following:
+  ```
+   - bin             <dir>
+   - libs            <dir>
+   - install.bat
+   - uninstall.bat
+  ```
+
+  3. Run `install.bat`. Installation will now differ depending whether your system contains [`docker-toolbox`](https://www.docker.com/products/docker-toolbox):
+
+   1. If your system **does not contain** `docker-toolbox` it will be installed for you. After `docker-toolbox` is installed you need to run `install.bat` again (in order to take effect). *That is step `3.ii.`*
+
+   2. If your system **does contain** `docker-toolbox` you need to run `install.bat` only once. Installation may take *several minutes* (depending on your machine) as `docker-image` is imported into your system.
+
+### Using Flow123d on Windows
+
+After Flow123d is installed use flow123d `bat` file located in `bin/flow123d.bat` to enter bash terminal:
+
+```sh
+Starting "default"...
+Machine "default" is already running.
+Honza@flow123d:/$
+```
+
+**Note: ** if it is your first time running `flow123d.bat` after reboot, it will take about one minute to start virtual machine and you will see something like this:
+
+```sh
+Starting "default"...
+(default) Check network to re-create if needed...
+(default) Waiting for an IP...
+Machine "default" was started.
+Waiting for SSH to be available...
+Detecting the provisioner...
+Started machines may have new IP addresses. You may need to re-run the `docker-machine env` command.
+Honza@flow123d:/$
+```
+
+Once you are in bash terminal you can access software `flow123d` simply by calling `flow123d`:
+
+```sh
+Honza@flow123d:/cwd$ flow123d --version
+00:00:00.009      This is Flow123d, version 2.0.0 revision: release_1.8.2-2440-g5db8157
+00:00:00.009      Branch: master
+                  Build: Oct 19 2016, 13:10:49 flags: -g -O0 -Wall -Wno-unused-local-typedefs -std=c++11
+                  Fetch URL:  https://github.com/jbrezmorf/flow123d.git
+Honza@flow123d:/cwd$
+```
+
+
+### Limitations
+By default your current directory (from which you executed `flow123d.bat`) will be shared with virtual machine. Virtual machine has access only to files and folders located in user folder (e.g. `C:/Users/`). This means that everything which is located in folder `C:/Users/` (and its sub folders) can be shared with virtual machine.
+
+When you start `flow123d.bat` you will automatically enter folder `/cwd` which is your current working directory (if you run `flow123d.bat` outside `C:/Users/`, folder `/cwd` will be empty). Software Flow123d is installed in `/opt/flow123d/flow123d`.
+
+
+### Optimizations
+
+Virtual Machine has by default limited access to resources (such as CPU, and memory). This may cause flow123d to be running slow (due to limited resources and swapping). Specially by running in parallel. In following example we are running test with `mpi size` 2 which will introduce swapping, program will be drastically slower. Test which should take couple of seconds will run with `mpi size` 2 almost 45 sec:
+
+```sh
+Honza@flow123d:/$ cd /opt/flow123d/flow123d/tests
+Honza@flow123d:/opt/flow123d/flow123d/tests$ ./runtest 10_darcy/01_source.yaml -n 2 -t 60
+Python 2.7.12 (default, Jul  1 2016, 15:12:24) [GCC 5.4.0 20160609], /usr/bin/python2.7
+CWD: /opt/flow123d/flow123d/tests, USER: Honza
+--------------------------------------------------------------------------------
+Found 1 yaml file/s
+Running in LOCAL mode
+Running 1 cases (excluding all tags in set ['disabled'])
+------------------------------------------------------------
+Case 01 of 01
+Running: 2 x 10_darcy/01_source
+Done    | elapsed time 0:00:42:118
+    Comparison: 01 of 03 | 10_darcy: 01_source/flow.pvd (0.22kB)
+    Comparison: 02 of 03 | 10_darcy: 01_source/flow/flow-000000.vtu (0.63MB)
+    Comparison: 03 of 03 | 10_darcy: 01_source/water_balance.txt (0.32kB)
+------------------------------------------------------------
+Summary:
+    [ PASSED ]  | 2 x 10_darcy/01_source                        [42.76 sec]
+    ------------------------------------------------------------
+    [ PASSED ]  | passed=1, failed=0, skipped=0 in [42.76 sec]
+```
+
+By increasing RAM and number of CPU cores available for virtual machine we can reduce runtime from `[42.76 sec]` to `[ 3.19 sec]` in this example (this will differ based on your architecture).
+
+The setting for Virtual machine can be changed easily:
+
+  1. [Open VirtualBox](http://i.imgur.com/E9FvsDT.png)
+  2. [Shutdown operating system](http://i.imgur.com/yQjJ8V4.png) `default` (which is docker) if it is running otherwise skip to step 3
+  3. Right click on `default` -> `Settings...`
+  4. Go to `System`, tab `Motherboard` and use slider to [increase memory available for VM](http://i.imgur.com/BEvaQF8.png). Default is 1GB (1024 MB). Increase this value while staying in the green zone. (Several GB will be sufficient).
+  5. Go to tab `Processor` and [increase number of CPU](http://i.imgur.com/1wkybBL.png) (if possible) while staying in the green zone.
+
+Now if you run `flow123d.bat`, your virtual machine will be more optimizied.
+
+
+
+
