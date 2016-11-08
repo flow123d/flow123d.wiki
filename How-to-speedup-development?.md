@@ -5,12 +5,12 @@ Speed of debug builds have big impact on the speed of development. To this end w
 
 Using clang have two advantages:
 1. Debug builds are about one quarter faster then GCC builds.
-2. It use much less memory so you can employ 8 core parallel build on a 8GB machine without getting stuck due to swapping. That is the case of GCC, where I must use only 6 cores in order to fit into memory and still have problems with responsibility of the sytem.
+2. It use much less memory so you can employ 8 core parallel build on a 8GB machine without getting stuck due to swapping. That is the case of GCC, where I must use only 5 cores in order to fit into memory and still have problems with responsibility of the sytem.
 
 Further you can use ccache to avoid unnecessary rebuilds even after `make clean-all`.
 
 ## Timing of builds
-I compare various settings on debug build, using 6cores, 8GB RAM, timing of
+I compare various settings on debug build, using 5 cores, 8GB RAM, timing of
 ```
 make fast-flow123d
 ```
@@ -40,3 +40,5 @@ make fast-flow123d
 
 	second build (after make clean-all): **34s**
 
+3. **CCACHE+CLANG (8 cores)**
+	build: **2m 17s**
