@@ -17,17 +17,18 @@ make fast-flow123d
 	```
 	set (CCACHE_CXX_COMPILER "ccache /usr/bin/g++")	
 	```
-	first build: 3m 46s
-	second build (after make clean-all): 35s
+	first build: **3m 46s**
+	second build (after make clean-all): **35s**
 	Second build includes ccache overhead and all linking.
 
-2. in config.cmake:
+2. **CLANG** in config.cmake:
 	```
 	set (CMAKE_CXX_COMPILER "clang++")
 	```
-	build: 2m 36s
+	build: **2m 36s**
 
-3. in config.cmake:
+3. **CCACHE+CLANG**
+	in config.cmake:
 	```
 	set (CCACHE_CXX_COMPILER "ccache /usr/bin/clang++")
 	```
