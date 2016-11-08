@@ -11,7 +11,10 @@ Linux.tar.gz)
 [Windows 64bit](http://bacula.nti.tul.cz/~jan.brezina/flow123d_packages/master_night_build/Flow123d-1.8.0.alpha-CYGWIN.tar.gz)
 
 ### For developers
-[Jenkins](http://ci2.nti.tul.cz/) - test builds dashboard
+
+[Speedup development](https://github.com/flow123d/flow123d/wiki/How-to-speedup-development%3F) 
+
+[Jenkins](http://ciflow.nti.tul.cz/) - test builds dashboard
 
 [Code Style](/flow123d/flow123d/wiki/Code-Style)
 
