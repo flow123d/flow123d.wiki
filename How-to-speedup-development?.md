@@ -1,3 +1,6 @@
+Speed of debug builds have big impact on the speed of development. To this end we have the
+[issue](https://github.com/flow123d/flow123d/issues/416). This document try to collect some support material in this longterm goal.
+
 # Faster builds using CLANG and CCACHE
 
 Using clang have two advantages:
@@ -18,6 +21,7 @@ make fast-flow123d
 	set (CCACHE_CXX_COMPILER "ccache /usr/bin/g++")	
 	```
 	first build: **3m 46s**
+
 	second build (after make clean-all): **35s**
 	Second build includes ccache overhead and all linking.
 
@@ -32,6 +36,7 @@ make fast-flow123d
 	```
 	set (CCACHE_CXX_COMPILER "ccache /usr/bin/clang++")
 	```
-	first build: 2m 44s
-	second build (after make clean-all): 34s
+	first build: **2m 44s**
+
+	second build (after make clean-all): **34s**
 
