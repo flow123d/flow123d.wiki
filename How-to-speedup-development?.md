@@ -12,24 +12,25 @@ I compare various settings on debug build, using 6cores, 8GB RAM, timing of
 make fast-flow123d
 ```
 
-1. in config.cmake:
-```
-set (CCACHE_CXX_COMPILER "ccache /usr/bin/g++")
-```
-first build: 3m 46s
-second build (after make clean-all): 35s
-Second build includes ccache overhead and all linking.
+1. **CCACHE+GCC**
+	in config.cmake:
+	```
+	set (CCACHE_CXX_COMPILER "ccache /usr/bin/g++")	
+	```
+	first build: 3m 46s
+	second build (after make clean-all): 35s
+	Second build includes ccache overhead and all linking.
 
 2. in config.cmake:
-```
-set (CMAKE_CXX_COMPILER "clang++")
-```
-build: 2m 36s
+	```
+	set (CMAKE_CXX_COMPILER "clang++")
+	```
+	build: 2m 36s
 
 3. in config.cmake:
-```
-set (CCACHE_CXX_COMPILER "ccache /usr/bin/clang++")
-```
-first build: 2m 44s
-second build (after make clean-all): 34s
+	```
+	set (CCACHE_CXX_COMPILER "ccache /usr/bin/clang++")
+	```
+	first build: 2m 44s
+	second build (after make clean-all): 34s
 
