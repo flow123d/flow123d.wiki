@@ -29,3 +29,5 @@ Linux.tar.gz)
 [Editing flow123d.github.io](/flow123d/flow123d/wiki/How-to-update-the-web-flow123d.github.io)
 
 [Docker manual](/flow123d/flow123d/wiki/Flow123d-under-Docker)
+
+[Runtest & config.yaml docs](/flow123d/flow123d/blob/master/tests/README.md) :new: 
