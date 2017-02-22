@@ -278,6 +278,10 @@ a0274d2c76ec      ubuntu:14.04      "/bin/bash"       7 minutes ago     Up 7 min
 
 Deleting image can be done using command `docker rmi <image-id>` and deleting container can be done using command `docker rm <container-id>`. Note: if name is present, we can use name instead of id.
 
+### Safe disk space
+Docker use caches for containers which occupy disk space even if containers are deleted 
+(not displayed by `docker ps`). This is especially problem when docker run in a virtual machine with limited disk space. Further explanation and cleanup procedure 
+[here](https://bobcares.com/blog/how-to-clear-docker-cache-and-save-disk-space/).
 
 
 # Developing under Docker
