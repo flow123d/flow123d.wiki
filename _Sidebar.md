@@ -11,6 +11,7 @@
    1. [Removing old images and containers](/flow123d/flow123d/wiki/Flow123d-under-Docker/#removing-old-images-and-containers)
  1. [Developing under Docker](/flow123d/flow123d/wiki/Flow123d-under-Docker/#developing-under-docker)
    1. [How to not be root](/flow123d/flow123d/wiki/Flow123d-under-Docker/#how-to-not-be-root)
+   1. [Using GUI in docker](/flow123d/flow123d/wiki/Flow123d-under-Docker/#running-graphical-programs-under-docker-linux)
    1. [Resources in docker](/flow123d/flow123d/wiki/Flow123d-under-Docker/#resources-in-docker)
    1. [Windows](/flow123d/flow123d/wiki/Flow123d-under-Docker/#windows)
  1. [Installing Flow123d](/flow123d/flow123d/wiki/Flow123d-under-Docker/#installing-flow123d)
