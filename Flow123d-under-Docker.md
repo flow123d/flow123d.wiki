@@ -391,7 +391,7 @@ adduser --home /home/me --shell /bin/bash --uid 1000 --gid 1000 --disabled-passw
 In order to run GUI applications inside a docker container in Linux/unix systems, one has to pass the environment variable DISPLAY as well as the directory /tmp/.X11-unix:
 
 ```sh
-$ docker run -v "/tmp/.X11-unix":"/tmp/.X11-unix" -e DISPLAY="${DISPLAY}" ubuntu /bin/bash
+$ docker run -v "/tmp/.X11-unix":"/tmp/.X11-unix" -e DISPLAY="${DISPLAY}" ubuntu
 ```
 
 ## Resources in docker
