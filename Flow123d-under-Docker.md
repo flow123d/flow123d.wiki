@@ -295,6 +295,14 @@ jan-hybs@janhybs ~ $ docker run -ti --rm <strong>-v /home/jan-hybs/:/home/jan-hy
 root@bb8eaaa6f3aa:/# 
 </pre>
 
+## Running and debugging in Docker from Eclipse CDT
+1. Install [Docker Tooling from Linux Tools](https://marketplace.eclipse.org/content/eclipse-docker-tooling). Available for editions: Mars, Neon, Oxygen. [User Guide](http://wiki.eclipse.org/Linux_Tools_Project/Docker_Tooling/User_Guide). Version for Neon didn't work for me due to some conflicts with other plugins. Oxygen version runs smoothly automatically detecting default docker daemon.
+2. Open Docker Explorer window and make sure the docker daemon is connected and your container is running.
+3. Install `C++ Docker Container Lunch Support" from `http://download.eclipse.org/releases/oxygen`.
+   ... what a surprise Docker Tooling is available here as well, but not under Linux Tools.
+4. Use `Run > Debug configurations` to setup execution of flow123d under docker container. Must export the workspace and set path to the executable under the `build_tree`. 
+
+
 ## How to not be root
 
 While in docker by default you are `root`. If you mount any volume using flag `-v` you are still root so file permissions on mounted volume can change to `root`. 
@@ -403,6 +411,7 @@ Example: set memory limit and disable swap memory limit, this means the processe
 ```sh
 $ docker run -it -m 300M --memory-swap -1 ubuntu:14.04 /bin/bash
 ```
+
 
 ## Windows 
 
