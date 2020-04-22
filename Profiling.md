@@ -19,11 +19,16 @@ with debugging information, but without static profiler (the '-p' option).
 
 1. find CPU consuming binary (flow123d vs. libraries ...)
    (only items over 4%)
-
-    opreport --long-filenames --threshold 4.0
+   ```
+   opreport --long-filenames --threshold 4.0
+   ```
 
 2. get top hit code points (line number info, over 3%, select only particular file)
-
+   ```
     opreport --symbols --debug-info --threshold 3.0 <long-filename>
+   ```
 
-3. opreport --symbols --debug-info --threshold 1.0  --details --include-symbols get_pair_index <long-filename>
+3. get callers
+   ```
+   opreport --symbols --debug-info --callgraph --threshold 1.0 <long-filename>
+   ```
