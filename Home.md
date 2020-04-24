@@ -12,6 +12,10 @@ Linux.tar.gz)
 
 ### For developers
 
+[Debugging](https://github.com/flow123d/flow123d/wiki/Debugging)
+
+[Profiling](https://github.com/flow123d/flow123d/wiki/Profiling)
+
 [Speedup development](https://github.com/flow123d/flow123d/wiki/How-to-speedup-development%3F) 
 
 [Jenkins](http://ciflow.nti.tul.cz/) - test builds dashboard
