@@ -22,21 +22,27 @@ Then you can open URL: http://localhost:4000 and see the same pages as at [flow1
 2. Make the release branch with name X.Y.Z, possible patches should 
   derive its own branch.
 3. STDOUT cleanup.
-3. Update documentation. 
-4. Update CHANGES, version.
-5. Make sure that all builds run and are published on Bacula.
-6. On Bacula, copy publish directory x.y.z to x.y.z_release.
-7. Convert CHANGES.md and README.md to html Jekyll files:
-   make web-content
-5. Update the web: main.js, features, changes, readme
-8. Check that all links work.
-9. Upload to repository (publish)
-1. Create release tag, eg. for release 1.8.2 (within 1.8.2 branch):
+4. Update documentation. 
+5. Update CHANGES.
+6. Update version.
+7. Make sure that all builds run and are published on Astra (`Projekty/Modelari/flow123d`)
 
-```
-git tag -a release_1.8.2 -m "Release 1.8.2"
-git push origin release_1.8.2
-```
+   (possibly build release manually through Jenkins).
+8. On Astra copy publish directory `docker-images/x.y.z` to `packages/x.y.z_tag/.
+
+9. Checkout flow123d.github.io repository and go to `releases`.
+10. Make a copy of previous version, rename properly, update `changes.md` and `readme.md`
+
+    (copy from flow123d, but keep the the header)
+   
+    (you can get inspired by commit of previous version)
+11. If changed, update also `features` and `readme`.
+12. Update release list in `_data/releases.yml`.
+13. Possibly check that all links work and push to flow123d.github.io repository.
+
+14. Create release using GitHub (code->releases). Add name, release tag, doc, install files.
+
+(compare older releases)
 
 
 ## Adding Description of New Flow123d Version 
