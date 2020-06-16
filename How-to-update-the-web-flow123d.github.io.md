@@ -18,6 +18,7 @@ jekyll server --watch
 Then you can open URL: http://localhost:4000 and see the same pages as at [flow123d.github.io](http://flow123d.github.io). When you change some some file, then Jekyll monitor all files and directories in current directory and it rebuilds web pages on the fly. When you are happy with result, you can commit and push changes to repository.
 
 ## General steps when publishing new release
+### Release package for Linux/Windows platform
 1. Make sure that all working branches are merged back.
 2. Make the release branch with name X.Y.Z, possible patches should 
   derive its own branch.
@@ -44,8 +45,27 @@ Then you can open URL: http://localhost:4000 and see the same pages as at [flow1
 
 (compare older releases)
 
+### Create module on Charon
+1. Create directory, clone repository, set correct `config.cmake` for release.
+2. Copy the following next to the repository folder.
+```
+install_version.sh
+share/flow123d_bash_completion.sh
+share/flow123d_modulefile_template
+```
+3. run `install_version.sh -h` to see further instruction and run this script
 
-## Adding Description of New Flow123d Version 
+(all necessary module should be loaded, flow123d build, copy to `/afs/.ics.muni.cz/software/flow123d`)
+
+4. if ok, follow the last instruction then check by
+```
+module avail
+module load flow123d/x.y.z
+flow123d --help
+```
+
+
+## Adding Description of New Flow123d Version [out of date]
 
 When you want to create pages for new release of Flow123d, then you have to do three things.
 
