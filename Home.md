@@ -11,6 +11,7 @@ Linux.tar.gz)
 [Windows 64bit](http://bacula.nti.tul.cz/~jan.brezina/flow123d_packages/master_night_build/Flow123d-1.8.0.alpha-CYGWIN.tar.gz)
 
 ### For developers
+[Coding under Eclipse IDE](https://github.com/flow123d/flow123d/wiki/Eclipse)
 
 [Debugging](https://github.com/flow123d/flow123d/wiki/Debugging)
 
