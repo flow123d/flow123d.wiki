@@ -8,7 +8,7 @@ One can build a VTUNE enabled image by the script `config/vtune_image/build-vtun
 The related container with specific environment variables and port forwarding could be started by 
 
 ```
-bin/fterm vtune-gnu
+bin/fterm vtune_gnu
 ```
 Then run `bin/vtune_backend` script to start VTUNE server in the container. The URL is printed to stdout. Use it in a web browser on HOST
 to access VTUNE gui. The browser on the HOST is just a frontend to the server running in the CONTAINER so use the paths specific to the container. It seems that the `build_tree` symlink is not accepted by the server so use rather full path to the flow123d binary, like
